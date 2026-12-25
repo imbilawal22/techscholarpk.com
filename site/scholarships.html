@@ -10,6 +10,7 @@
   <meta property="og:description" content="Open scholarships in Pakistan and abroad, checked on their official pages.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#07492f">
+  <meta name="monetag" content="902b3c6875b28cc17b0d167b8242e3ab">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,10 +41,52 @@
     </div>
 
     <div class="wrap listing">
-      <div class="empty">
-        <h2>No open scholarships listed yet</h2>
-        <p>We add one only after checking its deadline and eligibility on the official page. Please check back soon.</p>
-      </div>
+      <!-- Filter works with CSS only: see .listing:has(...) in style.css -->
+      <fieldset class="filter">
+        <legend>Which degree do you want to study?</legend>
+        <div class="options">
+          <input type="radio" name="level" id="level-all" checked><label for="level-all">All</label>
+          <input type="radio" name="level" id="level-bachelor"><label for="level-bachelor">Bachelor's</label>
+          <input type="radio" name="level" id="level-master"><label for="level-master">Master's</label>
+          <input type="radio" name="level" id="level-phd"><label for="level-phd">PhD</label>
+        </div>
+      </fieldset>
+
+      <ul class="rows">
+        <li class="row master phd">
+          <div>
+            <h2 class="row-title">KAUST Fellowship</h2>
+            <p>Every student admitted to KAUST gets full tuition, a monthly stipend, housing and health insurance. Computer science is one of its programmes, and there is no application fee.</p>
+          </div>
+          <div class="facts"><strong>Apply by 3 January 2027</strong><span>Saudi Arabia, Master&#x27;s, PhD</span></div>
+          <a class="button" href="https://admissions.kaust.edu.sa/how-to-apply/admission-timelines" target="_blank" rel="noopener">Official site<span class="hidden-text"> of KAUST Fellowship (opens in a new tab)</span></a>
+        </li>
+        <li class="row master">
+          <div>
+            <h2 class="row-title">DEAI: Data Engineering and Artificial Intelligence (Erasmus Mundus)</h2>
+            <p>A joint master&#x27;s taught by several European universities. The full scholarship covers all participation costs and pays 1,400 euros a month for up to 24 months.</p>
+          </div>
+          <div class="facts"><strong>Apply by 18 January 2027</strong><span>Europe, Master&#x27;s</span></div>
+          <a class="button" href="https://deai.ulb.be/home/students/admission/" target="_blank" rel="noopener">Official site<span class="hidden-text"> of DEAI: Data Engineering and Artificial Intelligence (Erasmus Mundus) (opens in a new tab)</span></a>
+        </li>
+        <li class="row bachelor master">
+          <div>
+            <h2 class="row-title">Stipendium Hungaricum</h2>
+            <p>Free tuition in Hungary with a monthly stipend and help with accommodation. Pakistani students must also apply on the HEC portal, so check HEC&#x27;s own deadline and test rules first.</p>
+          </div>
+          <div class="facts"><strong>Apply by 1 February 2027</strong><span>Hungary, Bachelor&#x27;s, Master&#x27;s</span></div>
+          <a class="button" href="https://apply.stipendiumhungaricum.hu/" target="_blank" rel="noopener">Official site<span class="hidden-text"> of Stipendium Hungaricum (opens in a new tab)</span></a>
+        </li>
+        <li class="row master">
+          <div>
+            <h2 class="row-title">AISS: Artificial Intelligence for Sustainable Societies (Erasmus Mundus)</h2>
+            <p>A two-year joint master&#x27;s with ten scholarships for 2027. Each one covers tuition and pays 1,400 euros a month.</p>
+          </div>
+          <div class="facts"><strong>Apply by 2 February 2027</strong><span>Estonia, Portugal and Finland, Master&#x27;s</span></div>
+          <a class="button" href="https://www.tlu.ee/en/dt/aiss" target="_blank" rel="noopener">Official site<span class="hidden-text"> of AISS: Artificial Intelligence for Sustainable Societies (Erasmus Mundus) (opens in a new tab)</span></a>
+        </li>
+      </ul>
+      <p class="note">Deadlines can change. Always confirm them on the official site before you apply.</p>
     </div>
   </main>
 

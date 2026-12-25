@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "title": "KAUST Fellowship",
+    "country": "Saudi Arabia",
+    "levels": [
+      "master",
+      "phd"
+    ],
+    "summary": "Every student admitted to KAUST gets full tuition, a monthly stipend, housing and health insurance. Computer science is one of its programmes, and there is no application fee.",
+    "official_url": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+    "deadline": "2027-01-03",
+    "added": "2026-12-25",
+    "checker_note": "KAUST timeline page: Fall 2027 round 2 closes 3 January 2027 (dates marked tentative). Fellowship and no-fee terms on KAUST admissions pages."
+  },
+  {
+    "title": "DEAI: Data Engineering and Artificial Intelligence (Erasmus Mundus)",
+    "country": "Europe",
+    "levels": [
+      "master"
+    ],
+    "summary": "A joint master's taught by several European universities. The full scholarship covers all participation costs and pays 1,400 euros a month for up to 24 months.",
+    "official_url": "https://deai.ulb.be/home/students/admission/",
+    "deadline": "2027-01-18",
+    "added": "2026-12-25",
+    "checker_note": "DEAI admission page: grant deadline 18 January 2027, 11:00 UTC. No nationality limit; Erasmus Mundus is open worldwide."
+  },
+  {
+    "title": "Stipendium Hungaricum",
+    "country": "Hungary",
+    "levels": [
+      "bachelor",
+      "master"
+    ],
+    "summary": "Free tuition in Hungary with a monthly stipend and help with accommodation. Pakistani students must also apply on the HEC portal, so check HEC's own deadline and test rules first.",
+    "official_url": "https://apply.stipendiumhungaricum.hu/",
+    "deadline": "2027-02-01",
+    "added": "2026-12-25",
+    "checker_note": "Official portal notice of 22 December 2026: extended to 1 February 2027, 14:00 CET. Official call lists Pakistan. HEC's own deadline was not confirmed on an HEC page."
+  },
+  {
+    "title": "AISS: Artificial Intelligence for Sustainable Societies (Erasmus Mundus)",
+    "country": "Estonia, Portugal and Finland",
+    "levels": [
+      "master"
+    ],
+    "summary": "A two-year joint master's with ten scholarships for 2027. Each one covers tuition and pays 1,400 euros a month.",
+    "official_url": "https://www.tlu.ee/en/dt/aiss",
+    "deadline": "2027-02-02",
+    "added": "2026-12-25",
+    "checker_note": "Tallinn University page: applications 2 December 2026 to 2 February 2027. At most two scholarships per citizenship in one intake."
+  }
+]

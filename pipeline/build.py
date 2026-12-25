@@ -35,6 +35,7 @@ def page(out,f,title,desc,body):
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#07492f">
+  <meta name="monetag" content="902b3c6875b28cc17b0d167b8242e3ab">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
