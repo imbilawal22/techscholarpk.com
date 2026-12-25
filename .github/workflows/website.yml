@@ -5,6 +5,11 @@ on:
     branches: [main]
   schedule:
     - cron: "17 4 * * *"   # every day, 9:17 am in Pakistan
+  # While Pages "Source" is a branch, GitHub publishes the README after every push.
+  # This publishes the real website again right after it.
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -37,7 +42,7 @@ jobs:
         working-directory: pipeline
         run: python -m unittest
       - name: Research and verify with Claude
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         working-directory: pipeline
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -51,7 +56,7 @@ jobs:
             python run.py
           fi
       - name: Save changes
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git add site pipeline/data
           git diff --cached --quiet && exit 0
