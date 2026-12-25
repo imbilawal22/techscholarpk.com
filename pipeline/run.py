@@ -3,7 +3,7 @@
   python run.py --dry-run   Do the real research, but change nothing on the website
   python run.py             Research, verify and update the website files
 
-It never uploads anything. It only changes the files in ../site.
+It never uploads anything. It only changes the website pages in the folder above.
 """
 import argparse, json, os, sys, urllib.error, urllib.request
 from datetime import date, timedelta

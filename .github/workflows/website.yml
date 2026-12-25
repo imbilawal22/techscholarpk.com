@@ -5,11 +5,6 @@ on:
     branches: [main]
   schedule:
     - cron: "17 4 * * *"   # every day, 9:17 am in Pakistan
-  # While Pages "Source" is a branch, GitHub publishes the README after every push.
-  # This publishes the real website again right after it.
-  workflow_run:
-    workflows: [pages-build-deployment]
-    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -58,15 +53,19 @@ jobs:
       - name: Save changes
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          git add site pipeline/data
+          git add '*.html' pipeline/data
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update scholarships"
           git push
+      - name: Collect only the website files
+        run: |
+          mkdir _site
+          cp -r *.html css images sw.js robots.txt sitemap.xml _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
 
   publish:
     needs: update

@@ -5,7 +5,9 @@ from html import escape as e
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SITE = HERE.parent / "site"
+SITE = HERE.parent
+# Only these belong to the website. Never zip or publish the whole folder: it also holds pipeline/.env
+WEBSITE_FILES = ["*.html", "css/*", "images/*", "sw.js", "robots.txt", "sitemap.xml"]
 PUBLISHED = HERE / "data" / "published.json"
 
 def write(path, text):
@@ -191,7 +193,7 @@ def build(items, out=SITE, zip_path=None):
     </div>''')
     if zip_path:
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-            for p in sorted(out.rglob("*")):
+            for p in sorted(p for pattern in WEBSITE_FILES for p in out.glob(pattern)):
                 if p.is_file():
                     z.write(p, p.relative_to(out).as_posix())
 

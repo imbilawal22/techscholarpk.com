@@ -2,9 +2,9 @@
 
 Scholarships for CS and IT students in Pakistan. Plain HTML and CSS, updated by a small Python pipeline.
 
-- `site/` is the website.
+- The `.html` files, `css/` and `images/` are the website.
 - `pipeline/run.py` finds open scholarships with Claude, checks each one again on its official page, and rebuilds the site.
-- `.github/workflows/website.yml` runs the pipeline every day and publishes `site/` to GitHub Pages.
+- `.github/workflows/website.yml` runs the pipeline every day and publishes the website to GitHub Pages.
 
 A scholarship is published only if the second check confirms the official page, eligibility for Pakistani students and the same deadline. Everything else goes to `pipeline/data/review.json`. At most two are added per day, and expired ones are removed.
 
