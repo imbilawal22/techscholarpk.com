@@ -19,6 +19,9 @@ def write(path, text):
 def load(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
+# Monetag ad code. Set this to "" to turn all ads off, then run build.py.
+ADS = '<script src="https://quge5.com/88/tag.min.js" data-zone="327405" async data-cfasync="false"></script>'
+
 NAV=[("scholarships.html","Scholarships"),("internships.html","Internships"),("courses.html","Courses"),("about.html","About")]
 def page(out,f,title,desc,body):
     nav="\n".join(f'        <li><a href="{h}"{" aria-current=\"page\"" if h==f else ""}>{t}</a></li>' for h,t in NAV)
@@ -38,6 +41,7 @@ def page(out,f,title,desc,body):
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#07492f">
   <meta name="monetag" content="902b3c6875b28cc17b0d167b8242e3ab">
+  {ADS if f != "404.html" else ""}
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +69,7 @@ def page(out,f,title,desc,body):
   <footer class="site-footer">
     <div class="wrap">
       <p>TechScholarPK is an independent guide. We never charge a fee, and you always apply on the official website.</p>
+      <p><a href="privacy.html">Privacy policy</a></p>
       <p>&copy; 2026 techscholarpk.com</p>
     </div>
   </footer>
@@ -72,7 +77,7 @@ def page(out,f,title,desc,body):
 </html>
 '''
     if f=="404.html":
-        for a in ("css/","images/","index.html")+tuple(h for h,_ in NAV): html=html.replace(f'href="{a}',f'href="/{a}').replace(f'src="{a}',f'src="/{a}')
+        for a in ("css/","images/","index.html","privacy.html")+tuple(h for h,_ in NAV): html=html.replace(f'href="{a}',f'href="/{a}').replace(f'src="{a}',f'src="/{a}')
         html=html.replace('"/index.html"','"/"')
     write(out/f,html)
 
@@ -110,6 +115,32 @@ about='''    <div class="wrap page-head">
 
       <h2 id="contact">Contact</h2>
       <p>Found a broken link, or know a programme we should add? <a href="https://github.com/imbilawal22/techscholarpk.com/issues">Tell us on GitHub</a>.</p>
+    </div>'''
+
+privacy = '''    <div class="wrap page-head">
+      <h1>Privacy policy</h1>
+      <p class="lead">Last updated 25 December 2026.</p>
+    </div>
+
+    <div class="wrap prose">
+      <h2>What we collect</h2>
+      <p>TechScholarPK has no accounts and no forms. We do not ask for your name, email, CNIC or any other personal details.</p>
+
+      <h2>Advertising</h2>
+      <p>This site shows ads from <a href="https://monetag.com/" target="_blank" rel="noopener">Monetag</a>, which help pay for it. Monetag and its advertising partners may use cookies and similar technology, and may receive details such as your IP address, browser, device and the pages you view. We do not control what they collect. Their own privacy policy explains it.</p>
+      <p>We do not choose or check each ad, and an ad is not our recommendation. Never pay for a scholarship through an ad. Use only the official links in our lists.</p>
+
+      <h2>Notifications</h2>
+      <p>An ad may ask to send you notifications. You can say no and still use the whole site. If you allowed them, you can turn them off in your browser under site settings, notifications.</p>
+
+      <h2>Other services</h2>
+      <p>The site is hosted on GitHub Pages and loads its font from Google Fonts. Both receive your IP address when you open a page.</p>
+
+      <h2>Your choices</h2>
+      <p>You can block or delete cookies in your browser settings. The scholarship lists work without them.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy? <a href="https://github.com/imbilawal22/techscholarpk.com/issues">Ask us on GitHub</a>. Issues there are public, so please do not post personal details.</p>
     </div>'''
 
 LEVELS = {"bachelor": "Bachelor's", "master": "Master's", "phd": "PhD"}
@@ -187,6 +218,7 @@ def build(items, out=SITE, zip_path=None):
     page(out, "internships.html", "Internships for Pakistani tech students | TechScholarPK", "Internships for CS and IT students in Pakistan.", listing("Internships", "Remote programmes, research placements and companies in Pakistan.", empty("No internships listed yet", "We will add them here once we have checked them.")))
     page(out, "courses.html", "Free IT courses | TechScholarPK", "Free courses for CS and IT students.", listing("Free courses", "Programming, data, networking and freelancing.", empty("No courses listed yet", "We will add them here once we have checked them.")))
     page(out, "about.html", "About | TechScholarPK", "What TechScholarPK is, how to use it, and how to contact us.", about)
+    page(out, "privacy.html", "Privacy policy | TechScholarPK", "How ads, cookies and other services work on TechScholarPK.", privacy)
     page(out, "404.html", "Page not found | TechScholarPK", "This page does not exist.", '''    <div class="wrap page-head">
       <h1>We could not find that page</h1>
       <p class="lead">The link may be old or mistyped. <a href="index.html">Go to the home page</a> to find what you need.</p>
