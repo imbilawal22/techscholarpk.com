@@ -1,0 +1,77 @@
+name: Update and publish website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"   # every day, 9:17 am in Pakistan
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: research, but do not change the website"
+        type: boolean
+        default: true
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r pipeline/requirements.txt
+      - name: Test the publishing rules
+        working-directory: pipeline
+        run: python -m unittest
+      - name: Research and verify with Claude
+        if: github.event_name != 'push'
+        working-directory: pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY secret is not set, so no research was done."
+          elif [ "$DRY_RUN" = "true" ]; then
+            python run.py --dry-run
+          else
+            python run.py
+          fi
+      - name: Save changes
+        if: github.event_name != 'push'
+        run: |
+          git add site pipeline/data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update scholarships"
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
